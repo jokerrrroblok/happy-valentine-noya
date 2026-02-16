@@ -1,0 +1,102 @@
+<!DOCTYPE html> 
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:#000;
+overflow:hidden;
+flex-direction:column;
+text-align:center;
+}
+
+#text{
+font-size:28px;
+color:#ffffff;
+min-height:100px;
+max-width:80%;
+text-shadow: 0 0 5px #ffffff,
+             0 0 10px #ffffff,
+             0 0 20px #ffffff;
+transition:opacity 0.5s ease;
+}
+
+button{
+margin-top:40px;
+padding:12px 30px;
+border:none;
+border-radius:30px;
+background:#ffffff;
+color:#000000;
+font-size:16px;
+cursor:pointer;
+opacity:0;
+transition:0.5s;
+}
+
+button.show{
+opacity:1;
+}
+</style>
+</head>
+
+<body>
+
+<div id="text"></div>
+<button id="openBtn" onclick="goNext()">Open It</button>
+
+<script>
+
+const textElement = document.getElementById("text");
+const button = document.getElementById("openBtn");
+
+function showText(message, duration, next){
+textElement.style.opacity = 1;
+textElement.innerHTML = message;
+
+setTimeout(() => {
+textElement.style.opacity = 0;
+setTimeout(next, 600);
+}, duration);
+}
+
+function startSequence(){
+
+showText("Happy Valentine, my ex.", 2000, () => {
+
+showText("I hope life has been kind to you and that you’re finding happiness in your own way. No matter how things ended, I’m grateful for the memories we made.", 4000, () => {
+
+textElement.style.opacity = 1;
+textElement.innerHTML = "I have something for you.";
+button.classList.add("show");
+
+});
+
+});
+
+}
+
+function goNext(){
+window.location.href = "flower.html";
+}
+
+window.onload = startSequence;
+
+</script>
+
+</body>
+</html>
